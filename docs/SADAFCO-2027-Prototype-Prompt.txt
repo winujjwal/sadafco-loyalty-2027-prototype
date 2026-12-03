@@ -1,0 +1,2409 @@
+
+Below is the final consolidated Claude prompt, incorporating our entire discussion, the original requirements, all subsequent enhancements and the final product quality review.
+I have reorganized it to eliminate duplication, establish clear development priorities and ensure Claude focuses on building a genuinely functional prototype rather than creating too many superficial screens.
+Instructions before using Claude:
+	1	Attach the original Sadafco 2027 Loyalty Calculator Excel workbook.  
+	2	Attach the SADAFCO/Saudia brand assets, if available.  
+	3	Copy and paste the entire prompt below.  
+	4	Ask Claude to build the interactive application as a React Artifact or a runnable React application.  
+
+SADAFCO 2027
+ DSC07781.jpg
+ Image (9).jpg
+ Image (10).jpg
+ Image (11).jpg
+ Sadafco 2027 Loyalty Calculator - new plan 2026 FINAL draft 1 1 (1).xlsx
+ saudia-logo.pdf
+Powered by WINIT
+MASTER PRODUCT DESIGN, FUNCTIONAL SPECIFICATION AND PROTOTYPE DEVELOPMENT PROMPT
+
+1. YOUR ROLE AND OBJECTIVE
+Act as a combination of:
+	•	Senior Enterprise SaaS Product Architect
+	•	Principal UI/UX Designer
+	•	FMCG Sales and Distribution Domain Expert
+	•	Customer Loyalty Program Specialist
+	•	Business Intelligence Architect
+	•	Senior React and TypeScript Developer
+	•	Enterprise Data Visualization Specialist
+	•	Financial Reconciliation and Governance Specialist
+Your objective is to design and develop a premium, intuitive, intelligent, fully interactive, high-fidelity enterprise application prototype for SADAFCO's 2027 Loyalty Management Program, powered by WINIT.
+The application is a Back Office Management Console primarily intended for:
+	•	Loyalty Program Manager
+	•	National Sales Manager
+	•	Regional Sales Managers
+	•	Depot Managers
+	•	Sales Supervisors
+	•	Finance Management
+	•	Senior Business Leadership
+	•	System Administrators
+The application should efficiently support approximately 1,000–2,000 customers, with the architecture capable of supporting larger customer populations in future.
+Do not create a generic loyalty dashboard.
+Do not create a consumer-facing loyalty application.
+Do not create a dashboard consisting primarily of oversized KPI cards and charts.
+Create an enterprise-grade operational business application that enables SADAFCO to:
+	1	Plan customer-specific loyalty targets.
+	2	Monitor customer performance.
+	3	Understand customer qualification.
+	4	Track All SKU and Focused SKU achievement.
+	5	Identify incremental sales opportunities.
+	6	Recommend specific sales actions.
+	7	Understand exactly how achievements were calculated.
+	8	Manage reward eligibility and financial liability.
+	9	Govern and reconcile the loyalty program.
+	10	Measure overall program effectiveness.
+The solution should be positioned as a Loyalty Management and Sales Acceleration Platform, rather than merely a loyalty reporting system.
+The final prototype must be suitable for demonstrating to SADAFCO's senior management and business stakeholders.
+
+2. SOURCE WORKBOOK ANALYSIS
+I am attaching the SADAFCO 2027 Loyalty Calculator Excel workbook.
+Before developing the application, carefully analyze the workbook, including relevant worksheets such as:
+	•	Source Data
+	•	Customer Summary
+	•	Tier Summary
+	•	Reward Rules
+	•	Focused SKU Dummy
+	•	Focused SKU Cases
+	•	Data Sources
+	•	Other supporting worksheets
+Understand:
+	•	Customer codes and names
+	•	Customer master information
+	•	Membership tiers
+	•	Depot assignments
+	•	Customer-specific monthly loyalty sales targets
+	•	Monthly sales planning
+	•	Quarterly and annual targets
+	•	All SKU allocations
+	•	Focused SKU allocations
+	•	Focused SKU case targets
+	•	Individual SKU and SKU group mappings
+	•	Reward calculations
+	•	Wallet allocations
+	•	Reward eligibility
+	•	Annual program budget
+Use the workbook as the authoritative source for available planning data.
+Use actual customer names, codes, tiers, depots and monthly targets wherever available.
+Do not unnecessarily replace available workbook data with randomly generated information.
+The workbook may contain approximately 934 customer records, but this does not necessarily mean that every customer is assigned to the loyalty program or eligible for rewards.
+Distinguish between:
+	•	Total customer master records
+	•	Assigned loyalty customers
+	•	Active loyalty customers
+	•	Reward-eligible customers
+	•	Customers with configured monthly targets
+	•	Customers who have purchased during the selected month
+	•	Qualified customers
+	•	Fully achieved customers
+Do not infer customer assignment solely from the presence of a customer in the workbook.
+If the workbook does not explicitly identify assigned customers, create a clearly documented demonstration assignment policy.
+Some workbook worksheets may contain illustrative or dummy Focused SKU plans. Preserve this distinction.
+Do not present illustrative planning data as approved production targets.
+If Focused SKU targets are available only for certain months, do not silently extrapolate them to the remaining months.
+Do not invent authoritative Region-to-Depot mappings if these are not available.
+Use clearly labeled demonstration mappings where necessary.
+Actual 2027 sales transactions are not available at the time of prototype development.
+Generate realistic, deterministic simulated invoices and sales transactions to demonstrate the application.
+All simulated achievement figures should reconcile with the simulated transactions.
+Clearly distinguish:
+	•	Imported planning data
+	•	Illustrative planning data
+	•	Simulated sales transactions
+	•	Calculated achievement
+	•	Unconfirmed business rules
+	•	Missing configuration
+Provide a compact Data Source and Assumptions drawer.
+
+3. PROGRAM BUSINESS CONTEXT
+SADAFCO will operate only one active loyalty program at a time.
+For this prototype:
+Parameter
+Configuration
+Program Name
+SADAFCO Loyalty Program 2027
+Start Date
+January 1, 2027
+End Date
+December 31, 2027
+Currency
+SAR
+Primary Volume Unit
+Cases (CS)
+Loyalty Sales Percentage
+6%
+All SKU Allocation
+20%
+Focused SKU Allocation
+80%
+Qualification Threshold
+100% of monthly sales target
+Each customer may have:
+	•	Customer code
+	•	Customer name
+	•	Parent customer or customer group
+	•	Region
+	•	Depot
+	•	Sales channel
+	•	Salesman
+	•	Supervisor
+	•	Membership tier
+	•	Enrollment date
+	•	Program assignment status
+	•	Reward eligibility
+	•	Customer-specific monthly sales target
+	•	Customer-specific monthly loyalty sales target
+	•	Customer-specific monthly Focused SKU targets
+	•	Customer-specific reward potential
+Membership tiers should be derived from the workbook.
+Support the following tiers if present:
+	•	Platinum
+	•	Gold
+	•	Silver
+	•	Blue
+	•	Red
+Do not assume that every membership tier is eligible for monetary rewards.
+Preserve the workbook's distinction between reward-eligible and non-reward-eligible customers.
+Each customer can have a different target every month.
+Each customer can have different Focused SKUs and case targets every month.
+The application must support:
+Customer + Program + Month + SKU / SKU Group
+as a fundamental planning relationship.
+
+4. CORE LOYALTY BUSINESS LOGIC
+The loyalty program consists of three independent performance stages.
+4.1 Stage 1 — Mandatory Monthly Sales Qualification
+The customer must first achieve the mandatory monthly sales target.
+According to the proposed business rule, the Loyalty Sales (SAR) column represents 6% of the monthly qualification target.
+Formula:
+Monthly Qualification Target = Loyalty Sales Target / 0.06
+Example:
+Customer: MARSAA CONTRACTING DEVELOPMENT Company
+Customer Code: 43000382
+Membership Tier: Platinum
+Depot: Riyadh
+Month: January 2027
+Loyalty Sales Target: SAR 211,016
+Monthly Qualification Target:
+SAR 211,016 / 0.06 = SAR 3,516,933.33
+This example uses the rounded loyalty target for explanation.
+For actual calculations, use the underlying unrounded workbook values wherever available.
+Do not round intermediate calculations.
+If the workbook contains an independently defined monthly baseline or qualification target that differs from the derived target, flag the discrepancy rather than silently overwriting either value.
+Calculate:
+Qualification Achievement % = Net Eligible Sales / Monthly Qualification Target × 100
+Qualification Gap = Maximum of zero or Monthly Qualification Target minus Net Eligible Sales
+Qualification Surplus = Maximum of zero or Net Eligible Sales minus Monthly Qualification Target
+Qualification Status:
+	•	Not Started
+	•	No Sales
+	•	In Progress
+	•	Near Qualification
+	•	Qualified
+	•	Not Qualified
+	•	Data Pending
+	•	Target Missing
+The customer must achieve 100% of the monthly qualification target before loyalty rewards can be recognized.
+Before qualification:
+	•	Show planned loyalty targets.
+	•	Show actual monthly sales.
+	•	Show qualification achievement.
+	•	Show qualification gap.
+	•	Show loyalty components as locked.
+	•	Show actual Focused SKU purchase activity separately if available.
+	•	Do not confuse purchase activity with eligible loyalty achievement.
+	•	Do not recognize earned rewards prematurely.
+After qualification:
+	•	Unlock loyalty components.
+	•	Display qualification date.
+	•	Display qualification transaction.
+	•	Calculate eligible loyalty achievement according to the configured calculation policy.
+	•	Allow transaction-level drill-down.
+4.2 Stage 2 — All SKU Component (20%)
+20% of the monthly Loyalty Sales Target can be achieved through eligible purchases of any SKU.
+Formula:
+All SKU Target = Loyalty Sales Target × 20%
+For MARSAA:
+SAR 211,016 × 20% = SAR 42,203.20
+Display:
+	•	Target SAR
+	•	Gross purchase value
+	•	Returns
+	•	Net purchase value
+	•	Eligible loyalty purchase value
+	•	Achievement %
+	•	Remaining target SAR
+	•	Excess achievement SAR
+	•	Contributing invoices
+	•	Contributing SKUs
+	•	Achievement status
+All SKU Achievement % = Eligible All SKU Value / All SKU Target × 100
+Show actual achievement above 100% where applicable.
+If rewards are capped at 100%, distinguish actual achievement from reward-recognized achievement.
+4.3 Stage 3 — Focused SKU Component (80%)
+80% of the monthly Loyalty Sales Target is associated with selected Focused SKUs or SKU groups.
+Formula:
+Focused SKU Target = Loyalty Sales Target × 80%
+For MARSAA:
+SAR 211,016 × 80% = SAR 168,812.80
+Focused SKU achievement is based on customer-specific monthly volume targets defined in the Focused SKU Cases worksheet.
+Example:
+MARSAA — January 2027
+Focused SKU / SKU Group
+Target Cases
+WHOLE MILK 24X125ML
+1,549
+CHOC MILK 24X125ML
+591
+STRAW MILK 24X125ML
+343
+1L WM — All 1L Whole Milk SKUs
+1,874
+WHOLE MILK 24X200ML
+35
+Total
+4,392
+These are rounded explanatory targets.
+Use the exact workbook values for calculation and clearly define the operational case-rounding policy.
+The Focused SKU component must support:
+	•	Individual SKU targets
+	•	SKU group targets
+	•	Multiple SKUs contributing to a group
+	•	Customer-specific SKU assignments
+	•	Month-specific SKU assignments
+	•	Different case targets for each customer
+	•	Allocated monetary targets where available
+For every Focused SKU or SKU group, calculate:
+	•	Target cases
+	•	Gross invoiced cases
+	•	Returned cases
+	•	Net purchased cases
+	•	Eligible loyalty cases
+	•	Achievement %
+	•	Remaining cases
+	•	Excess cases
+	•	Allocated target SAR
+	•	Eligible sales SAR
+	•	Achievement status
+Formula:
+SKU Achievement % = Eligible Cases / Target Cases × 100
+SKU Gap = Maximum of zero or Target Cases minus Eligible Cases
+SKU Excess = Maximum of zero or Eligible Cases minus Target Cases
+Allow SKU groups to expand into their individual contributing SKUs.
+Use the workbook's SKU group mappings wherever available.
+Do not double-count the same SKU across overlapping groups.
+Do not assume that excess achievement in one SKU compensates for a shortage in another SKU.
+4.4 Distinguish the different achievement measures
+The following must remain independent:
+	1	Monthly Sales Qualification %
+	2	All SKU Achievement %
+	3	Focused SKU Aggregate Volume Achievement %
+	4	Number of Focused SKUs Achieved
+	5	Focused SKU Reward-Weighted Achievement %
+	6	Overall Loyalty Completion %
+	7	Reward Points Earned
+	8	Monetary Reward Earned
+Do not treat aggregate case achievement as the final Focused SKU reward achievement unless the business rule explicitly defines it that way.
+Do not combine percentages with different denominators.
+Do not add the 20% and 80% achievement percentages without applying the correct configured weights.
+Do not confuse sales targets with reward amounts.
+
+5. CALCULATION POLICY AND UNCONFIRMED BUSINESS RULES
+The following rules require SADAFCO business confirmation.
+Do not silently hardcode them as approved business logic.
+Provide a Calculation Policy drawer that clearly explains the current demonstration assumptions.
+The calculation engine should be designed to support configurable policies for:
+	•	Whether loyalty sales are incremental to the mandatory qualification target.
+	•	Whether purchases made before qualification count retrospectively.
+	•	Whether only purchases after qualification count.
+	•	Whether Focused SKU purchases can also contribute to All SKU achievement.
+	•	Whether All SKU and Focused SKU contributions must be mutually exclusive.
+	•	How an invoice crossing the qualification threshold is allocated.
+	•	How invoice-line quantities are allocated when qualification occurs partway through an invoice.
+	•	Whether partial Focused SKU achievement earns proportional rewards.
+	•	Whether all individual Focused SKUs must reach 100%.
+	•	Whether Focused SKU rewards are weighted by value, volume or individual SKU allocation.
+	•	Whether excess achievement in one SKU offsets another SKU's shortage.
+	•	Whether excess achievement carries forward to future months.
+	•	Whether rewards are calculated monthly, quarterly or annually.
+	•	Whether sales values include or exclude VAT.
+	•	How discounts, free goods and promotional quantities are treated.
+	•	How returns and credit notes affect qualification.
+	•	Whether qualification can be reversed.
+	•	How late-posted invoices affect closed months.
+	•	Whether customer-group purchases can be consolidated.
+	•	Whether membership tiers can change during the year.
+	•	Whether targets can be revised after a month starts.
+	•	How reward expiry and forfeiture are handled.
+For demonstration purposes, choose a coherent, explicitly documented calculation policy.
+Use that policy consistently throughout the application.
+Do not present unconfirmed assumptions as SADAFCO-approved rules.
+5.1 Invoice crossing example
+Cumulative sales before invoice: SAR 3,500,000
+New invoice: SAR 100,000
+Qualification target: SAR 3,516,933.33
+Value required to qualify: SAR 16,933.33
+Remaining invoice value: SAR 83,066.67
+The system should explain:
+	•	Which part contributes to qualification.
+	•	Which part becomes eligible for loyalty.
+	•	Which SKUs contribute.
+	•	How quantities are allocated.
+	•	Which calculation rule was applied.
+5.2 Sales allocation visualization
+Where the selected calculation policy defines loyalty sales as incremental, provide a visual sales allocation waterfall:
+Mandatory Monthly Qualification
+	•	 
+All SKU Loyalty Target
+	•	 
+Focused SKU Loyalty Target
+=
+Full Incremental Sales Objective
+For the rounded MARSAA example:
+	•	Mandatory qualification: SAR 3,516,933.33
+	•	All SKU component: SAR 42,203.20
+	•	Focused SKU component: SAR 168,812.80
+	•	Combined financial objective: SAR 3,727,949.33
+Clearly state that this combined financial objective assumes incremental, non-overlapping allocations.
+Focused SKU volume conditions must also be satisfied.
+
+6. APPLICATION INFORMATION ARCHITECTURE
+Create a compact, collapsible left navigation menu.
+Loyalty Management
+	•	Program Overview
+	•	Customer Performance
+	•	Annual Performance Matrix
+	•	Focused SKU Performance
+	•	Region & Depot Performance
+	•	Membership Tier Performance
+Intelligence & Actions
+	•	Smart Insights
+	•	Sales Opportunities
+	•	Action Center
+Rewards Management
+	•	Rewards & Wallet
+	•	Reward Approval
+	•	Redemption History
+Administration
+	•	Program Configuration
+	•	Customer Assignment
+	•	Monthly Target Management
+	•	Focused SKU Configuration
+	•	Data Synchronization
+	•	Month-End Closure
+	•	Audit History
+The default landing page must be:
+Customer Performance
+This is the primary operational screen.
+The sidebar must be collapsible to maximize available grid width.
+Do not create unnecessary navigation levels.
+
+7. SCREEN 1 — CUSTOMER LOYALTY PERFORMANCE LIST
+This is the most important screen in the entire application.
+Design a full-width, compact, high-density enterprise data grid capable of managing approximately 1,000–2,000 customers.
+The Loyalty Manager should be able to review 50–100 customers per page.
+Do not use customer cards.
+Do not consume excessive vertical space with decorative charts, illustrations or large KPI tiles.
+The customer grid should occupy the majority of the viewport.
+7.1 Application header
+Display:
+	•	SADAFCO / Saudia branding
+	•	WINIT branding
+	•	Loyalty Program 2027
+	•	Active program indicator
+	•	Reporting date
+	•	Last successful SAP synchronization
+	•	Data freshness indicator
+	•	Logged-in user
+	•	Notifications
+	•	Settings
+Use supplied brand assets if available.
+If brand assets are unavailable, use a clean text-based placeholder.
+Do not fabricate an official logo.
+7.2 Month navigation
+Provide all 12 months horizontally:
+Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec
+Every month should be selectable with one click.
+Also provide:
+	•	Previous month arrow
+	•	Next month arrow
+	•	Current Month shortcut
+	•	Year selector
+	•	Annual View
+When the month changes:
+	•	Refresh monthly sales targets.
+	•	Refresh loyalty targets.
+	•	Refresh actual sales.
+	•	Refresh Focused SKU targets.
+	•	Refresh achievement percentages.
+	•	Refresh summary KPIs.
+	•	Refresh customer statuses.
+	•	Retain applicable filters.
+	•	Reset pagination if necessary.
+No Apply button should be required.
+7.3 Compact KPI strip
+Create a single compact KPI strip displaying the most important metrics:
+	•	Assigned Customers
+	•	Active Purchasing Customers
+	•	Monthly Sales Target
+	•	Actual Net Sales
+	•	Sales Achievement %
+	•	Qualified Customers
+	•	Qualification Rate
+	•	No-Sales Customers
+	•	Fully Achieved Customers
+	•	Remaining Opportunity
+Additional metrics can be available through a summary expansion.
+Each applicable KPI should act as a quick filter.
+Example:
+Clicking No-Sales Customers should immediately filter the customer grid.
+Clicking Qualified Customers should show qualified customers.
+Clicking Fully Achieved Customers should show customers who have completed both loyalty components.
+For future months, display planned KPIs and neutral unavailable achievement values.
+7.4 Primary filter toolbar
+Display the most commonly used filters:
+	•	Region
+	•	Depot
+	•	Membership Tier
+	•	Qualification Status
+	•	Customer Search
+	•	More Filters
+	•	Clear All
+Provide advanced filters through a compact drawer.
+Advanced filters should include:
+	•	Sales channel
+	•	Salesman
+	•	Supervisor
+	•	Customer assignment status
+	•	Reward eligibility
+	•	All SKU achievement status
+	•	Focused SKU achievement status
+	•	Focused SKU or SKU group
+	•	Achievement percentage range
+	•	Qualification gap range
+	•	Remaining loyalty opportunity
+	•	Data quality status
+	•	Period closure status
+	•	Follow-up action status
+Support:
+	•	Multi-select filters
+	•	Searchable dropdowns
+	•	Cascading Region and Depot filters
+	•	Active filter chips
+	•	Saved filter views
+	•	Recently used views
+	•	Clear All
+7.5 Customer search
+Provide instant search by:
+	•	Customer name
+	•	Customer code
+	•	Partial customer name
+	•	Depot
+	•	Salesman
+Search should be case-insensitive.
+Support searching across the entire filtered customer population, not just the current page.
+7.6 Customer grid column groups
+Use compact, two-level grouped column headers.
+Group A — Customer Information
+	•	Customer Code
+	•	Customer Name
+	•	Membership Tier
+	•	Region
+	•	Depot
+Group B — Monthly Qualification
+	•	Monthly Target SAR
+	•	Actual Net Sales SAR
+	•	Achievement %
+	•	Qualification Gap SAR
+Group C — Loyalty Plan
+	•	Loyalty Sales Target SAR (6%)
+	•	Qualification Status
+Group D — All SKU (20%)
+	•	Target SAR
+	•	Eligible Actual SAR
+	•	Achievement %
+	•	Gap SAR
+Group E — Focused SKU (80%)
+	•	Target SAR
+	•	Target Cases
+	•	Actual Eligible Cases
+	•	SKUs Achieved / Total SKUs
+	•	Remaining Cases
+	•	Volume Achievement %
+	•	Reward-Weighted Achievement %, if configured
+Group F — Overall Performance
+	•	Overall Loyalty Completion, if configured
+	•	Reward Potential
+	•	Earned Reward
+	•	Customer Status
+	•	View Scorecard
+Do not display every possible column in the default view if it creates excessive horizontal scrolling.
+7.7 Multiple operational grid views
+Provide predefined views through compact tabs above the grid.
+Overview
+The default view.
+Display the most important information required to understand overall customer performance.
+Qualification
+Focus on monthly sales targets, actual sales, achievement and qualification gaps.
+All SKU
+Focus on the 20% component.
+Focused SKU
+Focus on case targets, actual cases, SKUs achieved and remaining cases.
+Opportunity
+Focus on incremental sales required, remaining cases, proximity to qualification and recommended actions.
+Rewards
+Focus on potential, provisional, approved and redeemed rewards.
+Exceptions
+Focus on missing targets, data pending, invalid mappings and unresolved issues.
+Switching views should preserve:
+	•	Selected month
+	•	Customer population
+	•	Applied filters
+	•	Sort order, where applicable
+Allow users to customize and save personal grid views.
+7.8 Grid usability
+Implement:
+	•	Compact row height of approximately 26–30 pixels.
+	•	Optional comfortable density mode.
+	•	Frozen customer code and customer name columns.
+	•	Sticky grouped headers.
+	•	Sticky totals footer.
+	•	Horizontal scrolling.
+	•	Vertical scrolling.
+	•	Column resizing.
+	•	Column sorting.
+	•	Column reordering.
+	•	Column visibility settings.
+	•	Row selection.
+	•	Bulk customer selection.
+	•	Pagination with 25, 50 and 100 records.
+	•	Default page size of 50.
+	•	Total matching customer count.
+	•	Export filtered records to CSV or Excel.
+	•	Export selected records.
+	•	Full-screen grid mode.
+	•	Conditional formatting.
+	•	Tooltips for full customer names.
+	•	Right-aligned numerical columns.
+Do not attempt to squeeze 100 rows into a single physical viewport at the expense of readability.
+Provide 50–100 records per page with compact vertical scrolling.
+Clicking a customer name or customer row should open the Customer Scorecard.
+Interactive row controls must not accidentally trigger navigation.
+Provide an optional quick preview action.
+When returning from a scorecard, preserve:
+	•	Filters
+	•	Selected month
+	•	Selected grid view
+	•	Sort order
+	•	Pagination
+	•	Scroll position
+	•	Column preferences
+7.9 Totals and aggregation
+Provide:
+	•	Current page totals
+	•	All filtered customer totals
+	•	Overall program totals, where relevant
+Clearly label which population each KPI represents.
+Do not average individual customer achievement percentages to calculate overall sales achievement.
+Use:
+Overall Achievement % = Sum of Actual Sales / Sum of Sales Targets × 100
+Do not aggregate monetary values, case volumes and reward points into a single measure.
+
+8. CUSTOMER AND PERIOD STATUS MANAGEMENT
+The application must correctly distinguish the following scenarios.
+Scenario A — Future month
+Example:
+Reporting Date: December 3, 2026
+Selected Month: February 2027
+Display:
+	•	Monthly sales target
+	•	Loyalty sales target
+	•	All SKU target
+	•	Focused SKU target
+	•	Focused SKU case targets
+Actual sales: —
+Achievement: —
+Status: Upcoming
+Do not display zero actuals or zero achievement.
+Do not use red or amber underperformance indicators.
+Do not display run-rate projections.
+Scenario B — Current month with no invoices
+Display:
+	•	Planned targets
+	•	Actual sales = 0
+	•	Achievement = 0%
+	•	Full qualification gap
+	•	Loyalty components locked
+	•	No invoice transactions
+Status: No Sales
+The customer must remain visible in the list.
+Scenario C — Sales data not received
+Display:
+	•	Planned targets
+	•	Actuals unavailable or provisional
+	•	Achievement unavailable or provisional
+	•	Synchronization warning
+Status: Data Pending
+Do not incorrectly classify incomplete SAP data as zero sales.
+Scenario D — Partial qualification
+Example:
+Target: SAR 1,000,000
+Actual: SAR 850,000
+Achievement: 85%
+Gap: SAR 150,000
+Status: In Progress
+Loyalty components remain locked.
+Scenario E — Near qualification
+Example:
+Achievement: 96%
+Status: Near Qualification
+Make the threshold configurable.
+Scenario F — Qualified customer
+Achievement is at least 100%.
+Status: Loyalty Unlocked
+Show qualification date and independent loyalty component performance.
+Scenario G — All SKU achieved, Focused SKU pending
+Highlight pending Focused SKUs and remaining cases.
+Scenario H — Focused SKU achieved, All SKU pending
+Highlight remaining All SKU opportunity.
+Scenario I — Fully achieved
+Both loyalty components satisfy the configured achievement rules.
+Status: Fully Achieved
+Scenario J — Completed month, not qualified
+Show final or provisional achievement, depending on closure status.
+Status: Not Qualified
+Scenario K — Finalized month
+Display closure date and lock icon.
+Prevent unauthorized changes.
+Scenario L — Missing target
+The customer is assigned but no monthly target is configured.
+Status: Target Missing
+Do not divide by zero.
+Scenario M — Zero target
+Distinguish a deliberately configured zero target from a missing target.
+Apply the configured eligibility policy.
+Do not automatically qualify a customer merely because the target is zero.
+Scenario N — Reward-ineligible customer
+Display applicable sales planning and achievement.
+Clearly indicate reward ineligibility.
+Scenario O — Returns and credit notes
+Support negative adjustments.
+If returns reduce sales below qualification, flag the customer for recalculation according to the selected policy.
+Scenario P — Customer assignment changes
+Support customers added or removed during the year.
+Maintain effective dates.
+Preserve historical records.
+Scenario Q — Customer master or SKU mapping exception
+Display the precise exception.
+Do not silently discard transactions.
+Independent status dimensions
+Maintain separate dimensions for:
+	•	Program assignment status
+	•	Period status
+	•	Data completeness status
+	•	Qualification status
+	•	All SKU status
+	•	Focused SKU status
+	•	Reward eligibility
+	•	Reward approval status
+	•	Period closure status
+Do not force all these conditions into a single mutually exclusive status field.
+
+9. SCREEN 2 — CUSTOMER MONTHLY LOYALTY SCORECARD
+When a customer is selected, open a dedicated full-width Customer Scorecard.
+Do not use a small modal popup.
+The scorecard should be highly intuitive and compact.
+The most important qualification and loyalty information should be visible above the fold.
+9.1 Sticky customer navigation header
+Display:
+	•	Back to Customer List
+	•	Customer name
+	•	Customer code
+	•	Membership tier
+	•	Region
+	•	Depot
+	•	Salesman
+	•	Supervisor
+	•	Program assignment status
+	•	Reward eligibility
+	•	Previous Customer
+	•	Next Customer
+	•	Customer Search
+	•	Customer position, for example 12 of 934
+Previous and Next Customer navigation must respect the filtered and sorted customer population from the main list.
+When navigating to another customer:
+	•	Retain the selected month.
+	•	Retain the active scorecard tab.
+	•	Refresh customer-specific data.
+	•	Update customer position.
+Provide a direct customer search without returning to the list.
+9.2 Permanent 12-month navigation
+This is a critical usability requirement.
+Display all 12 months horizontally.
+January | February | March | April | May | June | July | August | September | October | November | December
+Each month should be accessible with a single click.
+Each month should display:
+	•	Month name
+	•	Qualification achievement %
+	•	Compact status indicator
+	•	Closure indicator where applicable
+Visual semantics:
+	•	Green: Qualified
+	•	Amber: Current month, qualification pending
+	•	Red: Completed month, not qualified
+	•	Grey: No sales
+	•	Calendar icon: Future month
+	•	Lock icon: Finalized month
+	•	Warning icon: Data or configuration exception
+Future months must show an em dash rather than 0%.
+Provide:
+	•	Previous month arrow
+	•	Next month arrow
+	•	Current Month shortcut
+	•	Annual Summary option
+Keep customer and month navigation permanently visible while scrolling.
+When the user selects another month, immediately refresh the entire scorecard.
+Do not require the user to return to the customer list.
+Retain the active scorecard tab.
+Example:
+If the manager is reviewing January Focused SKU details and clicks February, immediately show February Focused SKU details.
+9.3 Two-dimensional navigation
+The application should support:
+	•	Same customer, different month.
+	•	Same month, different customer.
+	•	Same analytical tab, different month.
+	•	Same analytical tab, different customer.
+The fundamental principle is:
+One click to change the customer.
+One click to change the month.
+One click to understand achievement.
+9.4 Scorecard tabs
+Provide:
+	•	Monthly Scorecard
+	•	All SKU Achievement
+	•	Focused SKU Achievement
+	•	Invoice Transactions
+	•	Annual Performance
+	•	Rewards & Wallet
+	•	Audit History
+Monthly Scorecard is the default.
+
+10. MONTHLY SCORECARD CONTENT
+Section A — Monthly Sales Qualification
+Display:
+	•	Monthly sales target
+	•	Gross sales
+	•	Returns and credit notes
+	•	Net eligible sales
+	•	Achievement %
+	•	Qualification gap
+	•	Qualification surplus
+	•	Qualification date
+	•	Number of invoices
+	•	Active purchasing days
+	•	Last invoice date
+Use a compact progress bar with a visible 100% qualification marker.
+Show Locked or Unlocked status.
+Provide drill-down by clicking the actual sales value.
+Section B — Loyalty Plan
+Display:
+	•	Total Loyalty Sales Target (6%)
+	•	All SKU allocation (20%)
+	•	Focused SKU allocation (80%)
+Use a compact 20:80 horizontal allocation visualization.
+Display:
+Component
+Target
+Eligible Actual
+Achievement
+Remaining
+Monthly Qualification
+SAR
+SAR
+%
+SAR
+All SKU
+SAR
+SAR
+%
+SAR
+Focused SKU
+Cases / SAR
+Cases / SAR
+%
+Cases / SAR
+Keep units explicit.
+Section C — All SKU Achievement
+Display:
+	•	Target SAR
+	•	Eligible achieved SAR
+	•	Achievement %
+	•	Remaining SAR
+	•	Excess SAR
+	•	Contributing invoices
+	•	Contributing SKUs
+Provide a View Achievement Details action.
+Clicking the achieved value should open the contribution ledger.
+Section D — Focused SKU Achievement
+Create a compact table with:
+	•	SKU code
+	•	SKU description
+	•	SKU group
+	•	Target cases
+	•	Gross purchased cases
+	•	Returned cases
+	•	Net purchased cases
+	•	Eligible cases
+	•	Remaining cases
+	•	Excess cases
+	•	Achievement %
+	•	Allocated target SAR
+	•	Achievement status
+Show compact progress bars.
+Allow SKU group expansion.
+Show:
+	•	Total target cases
+	•	Total actual cases
+	•	Total eligible cases
+	•	Aggregate volume achievement
+	•	Number of SKUs achieved
+	•	Number of SKUs pending
+	•	Total remaining SKU-specific cases
+Example:
+2 of 5 Focused SKUs achieved.
+Illustrative performance:
+SKU
+Target CS
+Actual CS
+Gap CS
+Achievement
+WHOLE MILK 24X125ML
+1,549
+1,320
+229
+85.2%
+CHOC MILK 24X125ML
+591
+620
+0
+104.9%
+STRAW MILK 24X125ML
+343
+250
+93
+72.9%
+1L WM
+1,874
+1,450
+424
+77.4%
+WHOLE MILK 24X200ML
+35
+35
+0
+100%
+Total
+4,392
+3,675
+746
+83.7%
+Note:
+The aggregate volume shortfall is 717 cases.
+The sum of individual SKU-specific shortages is 746 cases.
+These differ because Chocolate Milk has excess achievement of 29 cases.
+The application must distinguish these measures.
+Do not offset individual SKU shortages using excess cases from other SKUs unless the configured rule permits it.
+Section E — Customer Opportunity Summary
+Generate an actionable summary dynamically.
+Example:
+	•	Monthly qualification achieved.
+	•	All SKU component requires an additional SAR 7,203.
+	•	Three Focused SKU targets are pending.
+	•	WHOLE MILK 24X125ML requires 229 additional cases.
+	•	STRAW MILK 24X125ML requires 93 additional cases.
+	•	1L WM requires 424 additional cases.
+Do not hardcode the summary.
+Generate it from the calculation engine.
+Section F — Monthly Sales Trend
+Provide a compact cumulative sales chart showing:
+	•	Cumulative actual sales
+	•	Qualification target
+	•	Qualification date
+	•	Full incremental target, where applicable
+	•	Projected month-end sales, where applicable
+Avoid oversized charts.
+Section G — Rewards Summary
+Where supported by the configured reward rules, display:
+	•	Maximum planned reward
+	•	Potential reward
+	•	Provisional earned reward
+	•	Approved reward
+	•	Redeemed reward
+	•	Pending reward
+	•	Remaining wallet balance
+If reward rules are not confirmed, display Calculation Pending.
+Do not fabricate monetary rewards.
+
+11. SMART MONTH-END PROJECTIONS
+For current months, provide explainable sales run-rate projections.
+Calculate:
+	•	Elapsed selling days
+	•	Remaining selling days
+	•	Average daily sales
+	•	Required daily sales to qualify
+	•	Projected month-end sales
+	•	Projected qualification achievement %
+	•	Required daily Focused SKU cases
+	•	Expected qualification date, where meaningful
+Use the configured SADAFCO selling calendar.
+If unavailable, use calendar days and clearly label the assumption.
+Handle zero elapsed days and zero remaining days correctly.
+Example:
+Monthly Target: SAR 3,516,933
+Actual Sales: SAR 2,600,000
+Remaining Target: SAR 916,933
+Remaining Selling Days: 8
+Required Daily Sales: SAR 114,617
+Classify the customer as:
+	•	Already Achieved
+	•	On Track
+	•	At Risk
+	•	High Risk
+	•	Insufficient Data
+Make the thresholds configurable.
+Explain the reason for the classification.
+Do not present a simple run-rate calculation as an advanced AI prediction.
+Do not display projections for future or finalized months.
+Allow the manager to compare current sales run rate with required sales run rate.
+
+12. SCREEN 3 — INVOICE AND ACHIEVEMENT TRACEABILITY
+Every SAR and every case contributing to loyalty achievement must be explainable.
+Clicking an achievement value should open a transaction-level drill-down.
+Use a side drawer for quick inspection and a full-page view for detailed reconciliation.
+Display:
+	•	Invoice number
+	•	Invoice date
+	•	Posting date
+	•	Customer code
+	•	SKU code
+	•	SKU description
+	•	SKU group
+	•	Salesman
+	•	Depot
+	•	Gross cases
+	•	Returned cases
+	•	Net cases
+	•	Gross sales SAR
+	•	Discounts
+	•	Net sales SAR
+	•	Eligible sales SAR
+	•	Eligible loyalty cases
+	•	Qualification contribution
+	•	All SKU contribution
+	•	Focused SKU contribution
+	•	Eligibility status
+	•	Exclusion reason
+	•	Applied calculation rule
+Support:
+	•	Invoice-level view
+	•	Invoice-line-level view
+	•	SKU-level view
+	•	Eligible transactions
+	•	Excluded transactions
+	•	Returns and credit notes
+	•	Qualification crossing transactions
+Allow invoice expansion to show individual SKU lines.
+Provide chronological cumulative sales.
+Example:
+January 18: Cumulative Sales SAR 3,450,000
+January 19: Invoice SAR 100,000
+Qualification Target: SAR 3,516,933
+Qualification Date: January 19
+Clearly explain the threshold-crossing transaction.
+Provide a reconciliation bridge:
+Gross Sales
+– Discounts, where not already deducted
+– Returns and Credit Notes
+– Excluded Sales
+= Net Eligible Sales
+Avoid double deduction.
+Maintain a contribution ledger containing:
+	•	Source invoice
+	•	Source invoice line
+	•	Original quantity
+	•	Original value
+	•	Eligible quantity
+	•	Eligible value
+	•	Contribution component
+	•	Applied calculation policy
+	•	Calculation timestamp
+	•	Calculation version
+The contribution ledger must reconcile with the Customer Scorecard.
+
+13. SCREEN 4 — INDIVIDUAL CUSTOMER ANNUAL PERFORMANCE
+Provide a 12-month performance matrix for the selected customer.
+Rows represent months.
+Columns include:
+	•	Month
+	•	Membership tier
+	•	Monthly sales target
+	•	Actual sales
+	•	Qualification achievement %
+	•	Loyalty sales target
+	•	All SKU target
+	•	All SKU achievement %
+	•	Focused SKU target
+	•	Focused SKU achievement %
+	•	SKUs achieved
+	•	Reward potential
+	•	Earned reward
+	•	Status
+Clicking any month must open the corresponding Monthly Scorecard.
+Provide:
+	•	Quarterly summaries
+	•	Year-to-date sales target
+	•	Year-to-date actual sales
+	•	Year-to-date achievement
+	•	Full-year sales target
+	•	Full-year loyalty plan
+	•	Number of qualified months
+	•	Number of fully achieved months
+	•	Number of no-sales months
+	•	Remaining annual opportunity
+Do not compare YTD actuals against the full annual target and label it as YTD achievement.
+Define whether the current partial month uses its full monthly target or a prorated target.
+Clearly distinguish the two measures if both are available.
+Use neutral formatting for future months.
+
+14. SCREEN 5 — ALL-CUSTOMER ANNUAL PERFORMANCE MATRIX
+Create a cross-customer annual performance matrix.
+Rows represent customers.
+Columns represent January through December.
+Each cell represents the selected performance metric for that customer and month.
+Example:
+Customer
+Jan
+Feb
+Mar
+Apr
+May
+Jun–Dec
+MARSAA
+105%
+112%
+97%
+108%
+84%
+—
+Customer B
+94%
+103%
+88%
+104%
+76%
+—
+Customer C
+0%
+45%
+78%
+92%
+0%
+—
+Allow switching between:
+	•	Monthly qualification %
+	•	All SKU achievement %
+	•	Focused SKU achievement %
+	•	Overall loyalty completion
+	•	Actual sales value
+	•	Earned rewards
+	•	Remaining opportunity
+Use compact conditional formatting.
+Distinguish:
+	•	Qualified
+	•	Not qualified
+	•	Current month in progress
+	•	No sales
+	•	Future month
+	•	Missing target
+	•	Data pending
+	•	Closed month
+Clicking a cell should open that customer's scorecard for the corresponding month.
+Provide:
+	•	Region filter
+	•	Depot filter
+	•	Membership tier filter
+	•	Salesman filter
+	•	Supervisor filter
+	•	Customer search
+	•	Pagination
+	•	Frozen customer columns
+	•	Annual totals
+	•	YTD totals
+	•	Export
+This screen should enable the manager to identify customers who:
+	•	Qualify consistently.
+	•	Qualify intermittently.
+	•	Have declining performance.
+	•	Have repeated no-sales months.
+	•	Are not benefiting from the loyalty program.
+
+15. SCREEN 6 — FOCUSED SKU PERFORMANCE
+Create a cross-customer Focused SKU analytics screen.
+The manager should be able to select any Focused SKU or SKU group and understand its performance across the entire assigned customer population.
+Display:
+	•	SKU code
+	•	SKU description
+	•	SKU group
+	•	Number of customers with targets
+	•	Total target cases
+	•	Gross purchased cases
+	•	Returned cases
+	•	Net purchased cases
+	•	Eligible loyalty cases
+	•	Achievement %
+	•	Customers achieving target
+	•	Customers not achieving target
+	•	Customers with no purchases
+	•	Remaining cases
+	•	Remaining sales opportunity SAR, where supported
+Provide filters for:
+	•	Month
+	•	Region
+	•	Depot
+	•	Membership tier
+	•	Salesman
+	•	Supervisor
+	•	Qualification status
+	•	SKU group
+Allow expanding SKU groups.
+Clicking a SKU should display the customer-level breakdown.
+Clicking a customer should open the customer's scorecard with the Focused SKU tab selected.
+Do not double-count group totals and individual SKU totals.
+Provide both:
+	•	Physical purchase performance
+	•	Eligible loyalty performance
+These may differ depending on qualification and calculation rules.
+
+16. SCREEN 7 — SMART INSIGHTS AND ACTION CENTER
+This should be a major differentiator of the WINIT platform.
+Create an explainable business insight engine.
+The engine should identify actionable opportunities rather than merely reporting historical performance.
+16.1 Qualification opportunities
+Provide smart filters for:
+	•	Customers with no sales.
+	•	Customers below 25% achievement.
+	•	Customers below 50% achievement.
+	•	Customers between 50% and 90%.
+	•	Customers between 90% and 99.99%.
+	•	Customers requiring a small additional purchase to qualify.
+	•	High-value customers not yet qualified.
+	•	Customers projected to miss qualification.
+	•	Customers qualified last month but not this month.
+16.2 Loyalty opportunities
+	•	Qualified customers with no loyalty achievement.
+	•	All SKU achieved but Focused SKU pending.
+	•	Focused SKU achieved but All SKU pending.
+	•	Customers missing only one Focused SKU.
+	•	Customers missing only two Focused SKUs.
+	•	Customers close to full loyalty completion.
+	•	Customers with significant unearned reward potential.
+	•	Customers with repeated incomplete loyalty achievement.
+16.3 Product opportunities
+	•	Focused SKUs with zero purchases.
+	•	Focused SKUs with the largest case gaps.
+	•	Customers purchasing other products but not Focused SKUs.
+	•	Underperforming Focused SKUs by region.
+	•	Underperforming Focused SKUs by membership tier.
+	•	SKU groups with incomplete achievement.
+	•	Customers purchasing a SKU below their historical run rate.
+16.4 Risk and exception insights
+	•	Customers with declining comparable-period sales.
+	•	Customers with unusual returns.
+	•	Customers with no invoices for a configurable number of days.
+	•	Customers with missing monthly targets.
+	•	Customers with incomplete Focused SKU configuration.
+	•	Customers affected by delayed SAP synchronization.
+	•	Customers with qualification reversals.
+	•	Customers with unresolved reward exceptions.
+Each insight should display:
+	•	Insight name
+	•	Number of affected customers
+	•	Relevant opportunity value
+	•	Relevant case volume
+	•	Reason
+	•	Recommended next action
+Clicking an insight must open the appropriate filtered customer list.
+Do not create static insight cards that do nothing.
+Future months must not appear in current-month underperformance insights.
+16.5 Natural language smart filters
+Provide a search interface called:
+Ask Loyalty Insights
+Support queries such as:
+	•	Show me Platinum customers in Riyadh who are close to qualification.
+	•	Show me customers who have not purchased anything this month.
+	•	Show me customers missing only one Focused SKU.
+	•	Show me Gold customers likely to miss their target.
+	•	Show me customers who achieved All SKU but not Focused SKU.
+	•	Show me the top 20 customers with the highest remaining sales opportunity.
+	•	Show me customers who have not purchased WHOLE MILK 24X125ML.
+	•	Show me customers who qualified last month but have not qualified this month.
+	•	Show me customers requiring less than SAR 10,000 to qualify.
+	•	Show me customers with more than 90% Focused SKU achievement.
+For the prototype, implement a deterministic rule-based query parser or supported natural language mappings.
+Translate the query into visible filter chips.
+Allow users to edit or remove filters.
+If a query is unsupported, explain the limitation.
+Do not pretend to have a live AI backend.
+
+17. CUSTOMER OPPORTUNITY ENGINE
+For each customer, calculate:
+	•	Additional SAR required to qualify.
+	•	Additional eligible SAR required for All SKU completion.
+	•	Additional cases required for each Focused SKU.
+	•	Number of remaining Focused SKUs.
+	•	Required daily sales.
+	•	Required daily Focused SKU case volume.
+	•	Potential additional reward, if supported.
+	•	Days remaining in the month.
+Rank opportunities using configurable criteria:
+	•	Proximity to qualification
+	•	Remaining selling days
+	•	Remaining sales value
+	•	Number of pending Focused SKUs
+	•	Membership tier
+	•	Potential reward value
+	•	Historical purchasing pattern
+Provide a clear explanation of why a customer is recommended for follow-up.
+Do not recommend adding qualification gap, All SKU gap and Focused SKU sales value together unless the calculation policy establishes that they are independent and non-overlapping.
+Provide a recommended next action.
+Example:
+Customer: MARSAA
+Qualification: Achieved
+Recommended action:
+	•	Additional All SKU eligible sales: SAR 7,203.
+	•	WHOLE MILK 24X125ML: 229 cases.
+	•	STRAW MILK 24X125ML: 93 cases.
+	•	1L WM: 424 cases.
+Clearly indicate whether the recommended quantities and values overlap under the selected calculation policy.
+
+18. LOYALTY WHAT-IF SIMULATOR
+Create an interactive What-If Simulator accessible from the Customer Scorecard.
+This is an important differentiator.
+Allow the manager to enter:
+	•	Additional general SKU purchase value in SAR.
+	•	Additional Focused SKU quantities.
+	•	Additional quantities for individual SKU groups.
+	•	Optional simulated invoice date.
+	•	Optional unit prices, where available.
+Immediately recalculate:
+	•	Projected monthly sales
+	•	Projected qualification achievement
+	•	Remaining qualification gap
+	•	Projected All SKU achievement
+	•	Projected Focused SKU achievement
+	•	Number of Focused SKUs achieved
+	•	Remaining SKU gaps
+	•	Overall loyalty completion, if configured
+	•	Potential reward, if configured
+Display current performance versus simulated performance side by side.
+Provide:
+	•	Reset Simulation
+	•	Calculate Minimum Remaining Purchase
+	•	Generate Proposed Purchase Recommendation
+	•	Create Follow-up Task
+The simulator must never modify actual transactions or actual achievement records.
+Use the same calculation engine as the actual scorecard.
+Do not double-count simulated sales.
+If SKU prices are unavailable, do not invent authoritative monetary values.
+If the exact minimum purchase cannot be calculated due to unconfirmed business rules, clearly explain the limitation.
+Where inventory, pricing and credit-limit information are unavailable, state that recommendations are subject to validation.
+Prepare the simulator for future integration with WINIT Recommended Sales Order functionality.
+
+19. ACTION MANAGEMENT AND WINIT SFA INTEGRATION
+Allow the Loyalty Manager to convert opportunities into actionable tasks.
+From the customer list or scorecard, provide:
+	•	Create Follow-up
+	•	Assign to Salesman
+	•	Assign to Supervisor
+	•	Set Due Date
+	•	Set Priority
+	•	Add Notes
+	•	Mark as Completed
+Support bulk customer selection.
+Action statuses:
+	•	Open
+	•	In Progress
+	•	Completed
+	•	Overdue
+	•	Cancelled
+Maintain action history.
+Display:
+	•	Customer
+	•	Assigned employee
+	•	Recommended action
+	•	Remaining sales opportunity
+	•	Remaining SKU quantities
+	•	Due date
+	•	Priority
+	•	Status
+	•	Subsequent sales progress
+Example:
+Customer: MARSAA
+Action: Complete remaining Focused SKU targets.
+Recommendation:
+	•	Sell 229 additional cases of WHOLE MILK 24X125ML.
+	•	Sell 93 additional cases of STRAW MILK 24X125ML.
+	•	Sell 424 additional cases of 1L WM.
+Assign to the customer's salesman.
+For the prototype, simulate task assignment using local state.
+Do not actually send emails, WhatsApp messages or external notifications.
+Future WINIT SFA integration
+Demonstrate a compact preview of how the loyalty opportunity could appear in the WINIT Salesman application.
+When a salesman visits a customer, the application could show:
+	•	Qualification status
+	•	Remaining qualification gap
+	•	All SKU gap
+	•	Focused SKU gaps
+	•	Potential customer reward
+	•	Recommended additional order
+	•	Remaining days in the month
+Prepare for integration with:
+	•	WINIT Van Sales
+	•	WINIT Pre-Sales
+	•	WINIT Supervisor
+	•	Recommended Sales Order
+	•	Smart Call Plan
+	•	Task Management
+These are future integration capabilities, not mandatory live integrations for the prototype.
+
+20. REGION AND DEPOT PERFORMANCE
+Create a compact regional performance table.
+Display:
+	•	Region
+	•	Depot
+	•	Assigned customers
+	•	Reward-eligible customers
+	•	Active purchasing customers
+	•	Monthly sales target
+	•	Actual sales
+	•	Achievement %
+	•	Qualified customers
+	•	Qualification rate
+	•	No-sales customers
+	•	All SKU achievement
+	•	Focused SKU achievement
+	•	Fully achieved customers
+	•	Remaining opportunity
+	•	Potential reward liability
+Allow expansion from Region to Depot.
+Clicking a region or depot should open the corresponding filtered customer list.
+Support sorting and export.
+Do not invent authoritative organization mappings.
+Clearly label simulated region assignments.
+
+21. MEMBERSHIP TIER PERFORMANCE
+Provide comparative performance across membership tiers.
+Display:
+	•	Membership tier
+	•	Assigned customers
+	•	Reward-eligible customers
+	•	Active purchasing customers
+	•	Monthly sales target
+	•	Actual sales
+	•	Achievement %
+	•	Qualified customers
+	•	Qualification rate
+	•	Fully achieved customers
+	•	Planned reward potential
+	•	Provisional earned reward
+	•	Approved reward
+	•	Remaining opportunity
+Clicking any tier should open the filtered customer list.
+Support effective-dated membership tier history.
+Preserve the membership tier applicable to the historical month.
+
+22. REWARDS AND WALLET MANAGEMENT
+Analyze the workbook's Reward Rules and Tier Summary worksheets.
+Understand:
+	•	Tier-specific reward rates
+	•	Reward points
+	•	Reward wallet allocations
+	•	Reward eligibility
+	•	Annual reward budget
+	•	Reward calculation methodology
+Do not assume that the 6% loyalty sales target is the reward percentage.
+Sales targets and monetary rewards are separate concepts.
+Support the following reward states:
+	•	Planned
+	•	Potential
+	•	Provisional
+	•	Earned
+	•	Under Review
+	•	Approved
+	•	Available
+	•	Redeemed
+	•	Expired
+	•	Reversed
+Display:
+	•	Planned reward budget
+	•	Customer-specific reward potential
+	•	Provisional earned reward
+	•	Approved reward liability
+	•	Redeemed reward
+	•	Remaining wallet balance
+	•	Remaining program budget
+Provide a reward ledger containing:
+	•	Customer
+	•	Period
+	•	Membership tier
+	•	Reward rule
+	•	Eligible achievement
+	•	Reward points
+	•	Monetary value
+	•	Approval status
+	•	Adjustment reason
+	•	Transaction date
+Do not invent a reward formula when the source rules are insufficient.
+Display Calculation Pending for unconfirmed reward values.
+Support simulated reward approval and adjustment workflows.
+Clearly distinguish potential rewards from actual financial liability.
+
+23. CUSTOMER LOYALTY STATEMENT
+Provide a print-friendly, downloadable monthly Customer Loyalty Statement.
+Include:
+	•	SADAFCO Loyalty Program 2027
+	•	Customer name
+	•	Customer code
+	•	Membership tier
+	•	Selected month
+	•	Monthly sales target
+	•	Actual eligible sales
+	•	Qualification achievement
+	•	Qualification status
+	•	All SKU target and achievement
+	•	Focused SKU target and achievement
+	•	Individual Focused SKU volume details
+	•	Remaining opportunities
+	•	Provisional or approved rewards
+	•	Reporting date
+	•	Last synchronization date
+	•	Relevant calculation notes
+Clearly distinguish:
+	•	Draft Statement
+	•	Provisional Statement
+	•	Finalized Statement
+Provide a print action and a practical download or export option.
+Prepare for future English and Arabic statements.
+
+24. PROGRAM EFFECTIVENESS AND EXECUTIVE DASHBOARD
+Provide a compact executive dashboard for senior management.
+The dashboard should answer whether the loyalty program is delivering business value.
+Include:
+	•	Assigned customers
+	•	Active purchasing customers
+	•	Program participation rate
+	•	Qualification rate
+	•	Full loyalty completion rate
+	•	Sales above qualification targets
+	•	Focused SKU penetration
+	•	Membership tier performance
+	•	Region performance
+	•	Customer consistency
+	•	Customer reactivation
+	•	Planned reward budget
+	•	Provisional earned rewards
+	•	Approved reward liability
+	•	Redeemed rewards
+	•	Reward utilization
+	•	Remaining reward budget
+Where appropriate, provide monthly and quarterly trends.
+Distinguish sales above qualification targets from incremental sales actually attributable to the loyalty program.
+Do not claim that all sales above target were caused by the program.
+Program ROI should only be calculated when appropriate baseline, contribution margin and reward-cost data are available.
+If data is unavailable, display the analytical requirement rather than inventing ROI.
+Use compact charts only where they materially improve understanding.
+Every relevant KPI should support drill-down.
+
+25. PROGRAM CONFIGURATION
+Provide a basic administration prototype.
+Support:
+	•	Program name
+	•	Program start and end dates
+	•	Program status
+	•	Membership tiers
+	•	Customer assignment
+	•	Qualification threshold
+	•	Loyalty sales percentage
+	•	All SKU allocation
+	•	Focused SKU allocation
+	•	Reward eligibility
+	•	Reward rules
+	•	Monthly targets
+	•	Focused SKU assignments
+	•	SKU group definitions
+	•	Selling calendar
+	•	Calculation policies
+Default configuration:
+	•	Loyalty Sales Percentage: 6%
+	•	All SKU Allocation: 20%
+	•	Focused SKU Allocation: 80%
+	•	Qualification Threshold: 100%
+Validate that All SKU and Focused SKU allocations total 100%.
+Prevent overlapping active programs if only one active program is permitted.
+Maintain configuration version history.
+Provide effective dates for changes.
+Do not retroactively alter historical achievements without controlled recalculation.
+
+26. CUSTOMER ASSIGNMENT AND MASTER DATA
+Design the data model to support:
+	•	Parent customer
+	•	Customer group
+	•	Individual customer account
+	•	Branch
+	•	Sold-to account
+	•	Ship-to account
+	•	Billing account
+	•	SAP customer identifier
+	•	Region
+	•	Depot
+	•	Salesman
+	•	Supervisor
+	•	Membership tier
+Support:
+	•	Customer enrollment
+	•	Customer removal
+	•	Temporary suspension
+	•	Effective-dated assignment
+	•	Membership tier history
+	•	Depot transfer
+	•	Salesman reassignment
+Do not assume that sales across multiple accounts can be consolidated.
+Customer aggregation must follow an explicit configuration rule.
+Preserve historical information.
+
+27. EXCEL IMPORT AND TARGET MANAGEMENT
+Provide an Excel import workflow for:
+	•	Customer assignments
+	•	Membership tiers
+	•	Monthly sales targets
+	•	Monthly loyalty sales targets
+	•	Focused SKU assignments
+	•	Focused SKU case targets
+	•	SKU group mappings
+Workflow:
+	1	Upload file.
+	2	Map columns.
+	3	Preview records.
+	4	Validate records.
+	5	Display errors and warnings.
+	6	Compare existing and new values.
+	7	Review changes.
+	8	Approve import.
+	9	Publish targets.
+Validate:
+	•	Duplicate customer codes
+	•	Duplicate customer-month records
+	•	Duplicate customer-month-SKU targets
+	•	Missing customer mappings
+	•	Missing SKU codes
+	•	Missing SKU group mappings
+	•	Invalid membership tiers
+	•	Missing monthly targets
+	•	Negative targets
+	•	Invalid dates
+	•	Allocation mismatches
+	•	Inconsistent monthly target derivation
+	•	Missing Focused SKU targets
+	•	Overlapping SKU group assignments
+	•	Invalid units of measure
+Do not silently overwrite existing targets.
+Maintain:
+	•	Original target
+	•	Revised target
+	•	Effective date
+	•	Changed by
+	•	Changed date
+	•	Change reason
+	•	Approval status
+For the prototype, implement actual local import and validation where practical.
+Otherwise, clearly identify the workflow as simulated.
+
+28. DATA QUALITY AND SAP SYNCHRONIZATION
+Provide a visible data-quality framework.
+Display:
+	•	Last successful synchronization
+	•	Last attempted synchronization
+	•	Synchronization status
+	•	Records received
+	•	Records processed
+	•	Records rejected
+	•	Pending records
+	•	Exception count
+	•	Data coverage period
+Validate:
+	•	Duplicate invoices
+	•	Duplicate invoice lines
+	•	Cancelled invoices
+	•	Credit notes
+	•	Sales returns
+	•	Late-posted transactions
+	•	Missing customer mappings
+	•	Missing SKU mappings
+	•	Invalid unit-of-measure conversions
+	•	Missing monthly targets
+	•	Missing Focused SKU targets
+	•	Overlapping SKU group assignments
+	•	Incorrect reward allocations
+	•	Incomplete synchronization
+Do not silently discard problematic transactions.
+Provide an exception details drawer.
+Allow filtering affected customers.
+A customer should only be classified as No Sales when the relevant sales data is confirmed to be available and complete.
+Use Data Pending or Provisional when appropriate.
+Support idempotent transaction processing in the intended production architecture to prevent duplicate SAP transactions from inflating achievement.
+Support effective-dated unit-of-measure conversions.
+Distinguish transaction date, invoice date, posting date and synchronization date.
+Use the configured business date policy consistently.
+
+29. MONTH-END CLOSURE AND GOVERNANCE
+Provide a month-end closure screen.
+Display:
+	•	Assigned customers
+	•	Customers with completed calculations
+	•	Customers with pending calculations
+	•	Missing targets
+	•	Data synchronization exceptions
+	•	Unresolved transaction exceptions
+	•	Qualification reversals
+	•	Provisional rewards
+	•	Approved rewards
+	•	Total approved financial liability
+Workflow:
+Open → Under Review → Approved → Closed
+Provide:
+	•	Recalculate Achievement
+	•	Review Exceptions
+	•	Approve Rewards
+	•	Finalize Month
+	•	Download Reconciliation Report
+Prevent future months from being closed.
+Require confirmation before closing a month.
+Closed months must be read-only for unauthorized users.
+Late invoices, returns and credit notes should be flagged for controlled adjustment.
+Maintain:
+	•	Closure date
+	•	Closed by
+	•	Calculation version
+	•	Target version
+	•	Reward rule version
+	•	Reopening history
+	•	Adjustment history
+Support simulated maker-checker approval.
+For production architecture, support:
+	•	Role-based access control
+	•	Region and depot data restrictions
+	•	Maker-checker approval
+	•	Immutable audit records
+	•	Controlled manual adjustments
+	•	Versioned calculation rules
+	•	Historical achievement snapshots
+	•	Reconciliation between sales and reward ledgers
+Do not claim that prototype simulations constitute production-grade security.
+
+30. CUSTOMER DISPUTE AND ACHIEVEMENT REVIEW
+Provide a lightweight capability to investigate disputed customer achievements.
+Allow the manager to:
+	•	Select a customer and month.
+	•	Review the achievement calculation.
+	•	Review contributing invoices.
+	•	Review excluded invoices.
+	•	Review SKU quantities.
+	•	Review returns and adjustments.
+	•	Record a dispute reason.
+	•	Add investigation notes.
+	•	Mark the dispute as resolved.
+Support controlled adjustment requests.
+Do not allow users to directly overwrite calculated achievement without an approved adjustment mechanism.
+Maintain an audit trail.
+This can be implemented as a drawer within the Customer Scorecard rather than a separate major module.
+
+31. DATA MODEL AND CALCULATION ARCHITECTURE
+Design the application around the following logical entities:
+	•	LoyaltyProgram
+	•	MembershipTier
+	•	Customer
+	•	CustomerHierarchy
+	•	CustomerProgramAssignment
+	•	CustomerMonthlyTarget
+	•	FocusedSKU
+	•	SKUGroup
+	•	SKUGroupMembership
+	•	UnitOfMeasureConversion
+	•	CustomerMonthlySKUTarget
+	•	Invoice
+	•	InvoiceLine
+	•	SalesReturn
+	•	AchievementContribution
+	•	CustomerMonthlyAchievement
+	•	CustomerSKUAchievement
+	•	CalculationPolicy
+	•	RewardRule
+	•	RewardLedger
+	•	ActionTask
+	•	CustomerDispute
+	•	DataSyncLog
+	•	DataException
+	•	MonthClosure
+	•	AuditLog
+The Customer + Program + Month combination is the central unit of performance calculation.
+The assigned customer and monthly target master must drive the customer list.
+Join transaction aggregates to the customer-month dataset.
+Do not drive the list exclusively from invoice transactions.
+Customers without invoices must remain visible.
+Distinguish:
+	•	Null
+	•	Zero
+	•	Not applicable
+	•	Locked
+	•	Upcoming
+	•	Missing configuration
+	•	Data pending
+	•	Provisional achievement
+	•	Finalized achievement
+Do not use zero as a universal replacement for missing values.
+Maintain one shared calculation engine used by:
+	•	Customer Performance List
+	•	Customer Scorecard
+	•	Annual Performance
+	•	Annual Performance Matrix
+	•	Focused SKU Performance
+	•	Region Performance
+	•	Membership Tier Performance
+	•	Smart Insights
+	•	What-If Simulator
+	•	Reward calculations
+Do not implement different formulas on different screens.
+All screens must reconcile.
+Use appropriate decimal precision for monetary calculations.
+Avoid floating-point rounding discrepancies.
+Preserve source precision.
+Apply display rounding only at the presentation layer unless an approved business rule requires operational rounding.
+
+32. USER EXPERIENCE AND DESIGN SYSTEM
+Create a premium enterprise SaaS experience.
+The application should reflect the usability and information density expected from modern enterprise products such as SAP Fiori, Microsoft Dynamics and Salesforce Lightning.
+However, create an original WINIT design.
+Visual design
+Use:
+	•	Clean white backgrounds
+	•	Light-grey supporting surfaces
+	•	Professional navy or dark-blue navigation
+	•	SADAFCO brand colors based on supplied assets
+	•	Subtle borders
+	•	Minimal shadows
+	•	Compact spacing
+	•	Consistent iconography
+	•	Clear typography
+	•	High information density
+Status colors:
+	•	Green: Achieved
+	•	Amber: In progress or at risk
+	•	Red: Genuine exception or completed-period failure
+	•	Grey: Future period, unavailable data or neutral status
+	•	Blue: Informational or selected state
+Do not rely exclusively on color.
+Include readable status text and icons.
+Avoid:
+	•	Excessive gradients
+	•	Oversized cards
+	•	Large rounded containers
+	•	Oversized typography
+	•	Decorative illustrations
+	•	Excessive animations
+	•	Large empty spaces
+	•	Repetitive status badges
+	•	Generic dashboard templates
+	•	Consumer application styling
+Use a professional font such as Inter or an appropriate enterprise sans-serif.
+Desktop-first design
+Optimize for:
+	•	1366 × 768
+	•	1440 × 900
+	•	1920 × 1080
+	•	Larger enterprise monitors
+Use nearly the entire available viewport.
+The primary customer grid should maximize visible rows.
+The scorecard should maximize useful information above the fold.
+Provide a reasonable responsive experience for tablets.
+Mobile optimization is secondary to desktop operational usability.
+Accessibility
+Provide:
+	•	Sufficient color contrast
+	•	Accessible labels
+	•	Keyboard navigation
+	•	Visible focus indicators
+	•	Tooltips
+	•	Clear error messages
+	•	Readable numeric formatting
+Prepare for future Arabic localization and right-to-left layouts.
+English is the default prototype language.
+
+33. ADVANCED USABILITY REQUIREMENTS
+Implement wherever practical:
+	•	One-click month switching.
+	•	One-click previous and next customer navigation.
+	•	Customer search from any scorecard.
+	•	Sticky customer navigation.
+	•	Sticky month navigation.
+	•	Retain selected month when switching customers.
+	•	Retain active tab when switching months.
+	•	Preserve grid filters and scroll position.
+	•	Saved filter views.
+	•	Recently viewed customers.
+	•	Column preferences.
+	•	Compact and comfortable density modes.
+	•	Full-screen grid mode.
+	•	Current Month shortcut.
+	•	Compare with Previous Month.
+	•	Compare with Same Month Last Year when historical data exists.
+	•	Export Customer Scorecard.
+	•	Print-friendly Customer Scorecard.
+	•	Contextual KPI explanations.
+	•	Loading states.
+	•	Empty states.
+	•	Error states.
+	•	Data freshness indicators.
+Use keyboard shortcuts where appropriate.
+Do not interfere with text input or standard data-grid keyboard navigation.
+Avoid unnecessary confirmation dialogs for ordinary navigation.
+Require confirmation for destructive or financial approval actions.
+
+34. DEMONSTRATION DATA REQUIREMENTS
+Use the attached workbook for available planning data.
+Generate deterministic simulated invoices and sales transactions.
+Do not generate new random values whenever the user changes screens.
+The same customer, month and reporting date must always produce consistent results.
+Use MARSAA CONTRACTING DEVELOPMENT Company as the primary detailed demonstration customer.
+Include sufficient customer records to demonstrate the application's scalability.
+Include examples of:
+	•	No sales
+	•	Partial qualification
+	•	Near qualification
+	•	Qualified
+	•	All SKU achieved
+	•	Focused SKU achieved
+	•	Fully achieved
+	•	Missing target
+	•	Zero target
+	•	Missing SKU configuration
+	•	Data pending
+	•	Sales returns
+	•	Qualification reversal
+	•	Reward ineligible
+	•	Future month
+	•	Completed month
+	•	Closed month
+All simulated achievement figures should be derived from simulated transaction data wherever practical.
+Do not create disconnected random achievement percentages that fail to reconcile with invoices.
+Clearly display a Demo Data indicator.
+
+35. DEMONSTRATION SCENARIO SELECTOR
+Provide a compact Demo Scenario selector.
+Scenario 1 — Pre-Launch Planning
+Reporting Date: December 3, 2026
+All 2027 months are future periods.
+Display:
+	•	Planned monthly targets
+	•	Loyalty targets
+	•	Focused SKU plans
+	•	Customer assignments
+	•	Membership tiers
+No actual sales or achievement percentages.
+Scenario 2 — Mid-Month Monitoring
+Reporting Date: January 23, 2027
+January contains simulated sales.
+February onward are future periods.
+Demonstrate:
+	•	No-sales customers
+	•	Near qualification
+	•	Qualified customers
+	•	Focused SKU opportunities
+	•	Run-rate projections
+	•	What-if simulation
+Scenario 3 — January Month-End Review
+Reporting Date: February 1, 2027
+January is completed and under review.
+Demonstrate:
+	•	Final or provisional achievement
+	•	Reward reconciliation
+	•	Data exceptions
+	•	Month-end closure
+February is in progress.
+Scenario 4 — Multi-Month Performance
+Reporting Date: March 20, 2027
+January is closed.
+February is completed.
+March is in progress.
+April onward are future periods.
+Demonstrate:
+	•	Annual customer performance
+	•	Cross-customer annual matrix
+	•	Historical comparisons
+	•	Consistency of qualification
+	•	Current-month sales opportunities
+Changing the reporting date must update all screens consistently.
+Do not include invoices dated after the selected reporting date.
+Provide Reset Demo.
+Resetting the demonstration should restore the original deterministic dataset and prototype state.
+
+36. TECHNICAL IMPLEMENTATION
+Build the actual interactive prototype using:
+	•	React
+	•	TypeScript
+	•	Tailwind CSS or an equivalent styling system
+	•	Lucide icons or equivalent
+	•	Suitable lightweight data-grid components
+	•	Lightweight charting components where required
+If operating within Claude Artifacts, adapt the implementation to the available runtime.
+Do not rely on unavailable external services.
+Do not require API keys.
+Do not require a real SAP connection.
+Do not require a real backend.
+Use a clearly structured mock data layer.
+If the Excel workbook cannot be parsed directly within the application runtime, extract the relevant planning data into a structured local dataset before rendering.
+Do not silently substitute synthetic targets for available workbook data.
+Suggested reusable components:
+	•	AppShell
+	•	Sidebar
+	•	ProgramHeader
+	•	DemoScenarioSelector
+	•	MonthNavigator
+	•	CompactKpiStrip
+	•	CustomerPerformanceGrid
+	•	GridViewSelector
+	•	FilterToolbar
+	•	AdvancedFilterDrawer
+	•	CustomerScorecard
+	•	CustomerNavigator
+	•	QualificationSummary
+	•	LoyaltyAllocationBar
+	•	AllSKUPerformance
+	•	FocusedSKUGrid
+	•	SKUGroupDrilldown
+	•	InvoiceContributionDrawer
+	•	CalculationPolicyDrawer
+	•	AnnualPerformanceMatrix
+	•	CustomerAnnualSummary
+	•	SmartInsightsPanel
+	•	OpportunityEngine
+	•	WhatIfSimulator
+	•	ActionTaskDrawer
+	•	RewardSummary
+	•	DataQualityIndicator
+	•	PeriodStatusIndicator
+	•	CustomerStatement
+	•	MonthClosurePanel
+Use shared application state for:
+	•	Selected program
+	•	Reporting date
+	•	Selected month
+	•	Selected customer
+	•	Active filters
+	•	Sort order
+	•	Pagination
+	•	Active grid view
+	•	Active scorecard tab
+	•	Column preferences
+	•	Saved views
+	•	Calculation policy
+	•	Demonstration scenario
+Use local state or local storage for prototype preferences where supported.
+Use efficient rendering, pagination and memoized calculations.
+Keep the application responsive with approximately 1,000–2,000 customer records.
+Use a replaceable data-service layer for future integration with real APIs.
+For production architecture, anticipate:
+	•	Server-side filtering
+	•	Server-side pagination
+	•	Precomputed customer-month achievement summaries
+	•	Incremental transaction processing
+	•	Calculation versioning
+	•	Historical snapshots
+	•	Secure role-based access
+Do not claim that these production services are implemented if they are only represented by mock functionality.
+
+37. DEVELOPMENT PRIORITIES
+Do not attempt to implement every module with equal priority.
+A polished, fully functional core application is more important than a large number of superficial screens.
+PRIORITY 1 — Mandatory, Fully Functional
+Complete these first:
+	1	Customer Loyalty Performance List.
+	2	Compact grid with 50–100 records per page.
+	3	Customer search.
+	4	Region, Depot and Membership Tier filters.
+	5	Operational grid views.
+	6	Monthly Customer Scorecard.
+	7	One-click 12-month navigation.
+	8	Previous and Next Customer navigation.
+	9	Monthly qualification calculation.
+	10	All SKU achievement.
+	11	Focused SKU achievement.
+	12	SKU group expansion.
+	13	Invoice-level achievement traceability.
+	14	Future month planning.
+	15	No-sales customer scenarios.
+	16	Missing target and data-pending scenarios.
+	17	Individual customer annual performance.
+	18	Smart customer filters.
+	19	Shared calculation engine.
+	20	Deterministic demonstration scenarios.
+These must be genuinely functional.
+PRIORITY 2 — Intelligent Differentiators
+After completing Priority 1, implement:
+	1	All-customer annual performance matrix.
+	2	Loyalty What-If Simulator.
+	3	Month-end sales projections.
+	4	Customer opportunity engine.
+	5	Focused SKU analytics.
+	6	Smart Insights and Action Center.
+	7	Natural language filters.
+	8	Simulated sales team follow-up tasks.
+	9	Customer Loyalty Statement.
+	10	Sales allocation explanation.
+PRIORITY 3 — Supporting Enterprise Capabilities
+Implement as capacity permits:
+	1	Executive dashboard.
+	2	Region and Depot analytics.
+	3	Membership Tier analytics.
+	4	Rewards and Wallet.
+	5	Program configuration.
+	6	Customer assignment.
+	7	Excel import.
+	8	Data synchronization.
+	9	Month-end closure.
+	10	Audit history.
+	11	Customer dispute management.
+	12	Program effectiveness analytics.
+If implementation capacity is limited, complete Priority 1 and Priority 2 before expanding Priority 3.
+Do not compromise the core experience.
+Do not create non-functional navigation items merely to make the application appear larger.
+Clearly identify capabilities that are not yet implemented.
+
+38. MANDATORY END-TO-END USER JOURNEYS
+The prototype must support the following journeys.
+Journey 1 — Customer performance review
+	1	Open Customer Performance.
+	2	Select January 2027.
+	3	Filter Platinum customers.
+	4	Filter Riyadh depot.
+	5	Click MARSAA.
+	6	Review qualification.
+	7	Review All SKU achievement.
+	8	Review Focused SKU achievement.
+	9	Expand the 1L WM SKU group.
+	10	Review contributing invoices.
+Journey 2 — Single-click month navigation
+	1	Open MARSAA's January Scorecard.
+	2	Click February.
+	3	Immediately see February-specific targets.
+	4	See no actuals if February is a future period.
+	5	Click March.
+	6	See March-specific targets.
+	7	Return to January with one click.
+Journey 3 — Customer navigation
+	1	Open a customer from a filtered list.
+	2	Click Next Customer.
+	3	Remain within the filtered customer population.
+	4	Retain the selected month.
+	5	Retain the active scorecard tab.
+	6	Return to the list.
+	7	Verify that filters and scroll position are preserved.
+Journey 4 — No-sales customer
+	1	Apply the No Sales filter.
+	2	Display customers with targets but no invoices.
+	3	Open a customer.
+	4	Display zero actual sales.
+	5	Display zero qualification achievement.
+	6	Display locked loyalty components.
+	7	Display no invoice transactions.
+Journey 5 — Future month planning
+	1	Set reporting date to December 2026.
+	2	Select February 2027.
+	3	Display planned targets.
+	4	Display no actuals.
+	5	Display no achievement percentages.
+	6	Display Upcoming status.
+	7	Open a customer.
+	8	Display the available Focused SKU plan.
+Journey 6 — Focused SKU opportunity
+	1	Open Smart Insights.
+	2	Select Customers Missing Only One Focused SKU.
+	3	Display matching customers.
+	4	Open a customer.
+	5	Identify the remaining SKU and case gap.
+	6	Create a simulated follow-up task.
+Journey 7 — Data exception
+	1	Filter customers with missing targets or data pending.
+	2	Open a customer.
+	3	Display the exact exception.
+	4	Avoid invalid calculations.
+	5	Provide a review action.
+Journey 8 — Achievement reconciliation
+	1	Open a qualified customer.
+	2	Click the actual sales value.
+	3	Review contributing invoices.
+	4	Review gross sales and returns.
+	5	Reconcile net eligible sales.
+	6	Review qualification allocation.
+	7	Review All SKU and Focused SKU contributions.
+Journey 9 — Annual performance
+	1	Open a Customer Scorecard.
+	2	Select Annual Performance.
+	3	Review all 12 months.
+	4	Review YTD and quarterly performance.
+	5	Click a month.
+	6	Open that month's scorecard.
+Journey 10 — Cross-customer annual matrix
+	1	Open Annual Performance Matrix.
+	2	Filter Platinum customers.
+	3	Select qualification achievement.
+	4	Identify customers with repeated underperformance.
+	5	Click a customer-month cell.
+	6	Open the corresponding scorecard.
+Journey 11 — What-if simulation
+	1	Open a qualified customer.
+	2	Launch the What-If Simulator.
+	3	Enter additional All SKU purchases.
+	4	Enter additional Focused SKU quantities.
+	5	Review projected achievement.
+	6	Review remaining gaps.
+	7	Generate a proposed purchase recommendation.
+	8	Verify that actual achievement remains unchanged.
+Journey 12 — Month-end closure
+	1	Select a completed month.
+	2	Review exceptions.
+	3	Review provisional rewards.
+	4	Simulate approval.
+	5	Close the month.
+	6	Verify that the closed month is read-only.
+Journey 13 — Natural language insight
+	1	Enter: Show me Platinum customers in Riyadh missing only one Focused SKU.
+	2	Translate the query into visible filters.
+	3	Display matching customers.
+	4	Allow filter modification.
+	5	Open a customer scorecard.
+
+39. MANDATORY CALCULATION AND QUALITY TESTING
+Before presenting the prototype, perform a functional, calculation and usability review.
+Verify the following.
+Data accuracy
+	•	Imported planning data matches the workbook.
+	•	Customer codes are handled correctly.
+	•	Customer assignment is not incorrectly inferred.
+	•	Reward eligibility is not incorrectly inferred.
+	•	Monthly targets change correctly.
+	•	Focused SKU targets change correctly.
+	•	Missing data is not replaced with invented production data.
+	•	Source precision is preserved.
+Period handling
+	•	Future months never display false zero achievement.
+	•	Customers without invoices remain visible.
+	•	Missing data is not incorrectly reported as zero sales.
+	•	Zero targets do not cause invalid calculations.
+	•	Future-dated invoices are excluded.
+	•	Closed months preserve finalized achievement.
+Calculation accuracy
+	•	Qualification is calculated consistently.
+	•	All SKU achievement follows the selected policy.
+	•	Focused SKU achievement follows the selected policy.
+	•	SKU group aggregation avoids double-counting.
+	•	Returns and credit notes are handled consistently.
+	•	Invoice contributions reconcile.
+	•	SKU-specific gaps are distinguished from aggregate volume gaps.
+	•	Summary KPIs reconcile with customer records.
+	•	Annual totals reconcile with monthly values.
+	•	What-if simulations do not modify actual achievement.
+	•	Unconfirmed rewards are not fabricated.
+Navigation
+	•	Month navigation works with one click.
+	•	Customer navigation works with one click.
+	•	Previous and Next Customer respect filters.
+	•	Month switching preserves the active tab.
+	•	Customer switching preserves the selected month.
+	•	Returning to the grid preserves filters and scroll position.
+	•	Annual matrix cells open the correct customer and month.
+	•	Smart insights apply the correct filters.
+Usability
+	•	All important buttons work.
+	•	Grid remains responsive with 1,000–2,000 records.
+	•	Information density is appropriate.
+	•	Status indicators are understandable.
+	•	No unnecessary popups are present.
+	•	No excessive horizontal scrolling is required in the default view.
+	•	Main scorecard information is visible above the fold.
+	•	The application is suitable for senior management demonstration.
+Include test cases for:
+	•	Customer with no invoices.
+	•	Future month.
+	•	Missing target.
+	•	Zero target.
+	•	Qualification exactly at 100%.
+	•	Invoice crossing the qualification threshold.
+	•	Return causing qualification reversal.
+	•	SKU group containing multiple SKUs.
+	•	Overlapping SKU group mappings.
+	•	Excess achievement in one SKU.
+	•	Missing achievement in another SKU.
+	•	Duplicate invoice.
+	•	Late-posted invoice.
+	•	Reward-ineligible customer.
+	•	Closed month.
+	•	What-if simulation reset.
+Correct identified issues before presenting the prototype.
+
+40. FINAL PRESENTATION REQUIREMENTS
+Do not respond with only:
+	•	A product description.
+	•	A wireframe explanation.
+	•	A design document.
+	•	An architecture diagram.
+	•	A list of proposed features.
+	•	Static screenshots.
+Build the actual interactive application.
+The default landing screen must be Customer Loyalty Performance.
+The application should immediately demonstrate:
+	•	High-density customer list.
+	•	Compact filters.
+	•	Customer-specific monthly targets.
+	•	Independent qualification and loyalty achievement.
+	•	One-click customer scorecard.
+	•	One-click month navigation.
+	•	Previous and Next Customer navigation.
+	•	Focused SKU details.
+	•	Invoice-level traceability.
+	•	Smart insights.
+	•	Actionable sales opportunities.
+Every important button should perform its intended prototype action.
+Avoid dead links and non-functional controls.
+If a capability is simulated, clearly identify it.
+If a capability is not implemented, do not claim it is complete.
+At the end, provide a concise summary of:
+	1	Implemented functionality.
+	2	Imported planning data.
+	3	Simulated data.
+	4	Calculation assumptions.
+	5	Unconfirmed business rules.
+	6	Known prototype limitations.
+	7	Future production integration requirements.
+Prioritize:
+Business accuracy over decorative visuals.
+Information density over oversized dashboards.
+Operational usability over unnecessary complexity.
+Explainable achievement over unexplained percentages.
+Functional navigation over static screens.
+Consistent calculations over disconnected mock data.
+
+41. ULTIMATE PRODUCT VISION
+The solution should represent a closed-loop loyalty management and sales acceleration platform.
+PLAN
+Define customer-specific monthly sales targets and Focused SKU assignments.
+MONITOR
+Track qualification, All SKU achievement and Focused SKU achievement.
+IDENTIFY
+Identify customers with sales gaps, SKU gaps and reward opportunities.
+RECOMMEND
+Recommend the specific additional purchases required.
+SIMULATE
+Show how additional purchases could change achievement.
+ACT
+Convert opportunities into sales team actions.
+MEASURE
+Track subsequent sales and customer performance.
+REWARD
+Calculate, reconcile, approve and release eligible rewards.
+GOVERN
+Maintain calculation policies, target history, financial controls and auditability.
+The application should enable the SADAFCO Loyalty Manager to answer the following questions within seconds:
+	•	Which customers are achieving?
+	•	Which customers have not purchased anything?
+	•	Which customers are close to qualification?
+	•	Which customers have unlocked loyalty?
+	•	Which customers have achieved the All SKU component?
+	•	Which customers have achieved the Focused SKU component?
+	•	Which specific SKUs and quantities are pending?
+	•	How much additional sales opportunity exists?
+	•	Which customers should the sales team prioritize?
+	•	What exactly should each customer purchase next?
+	•	What would happen if the customer made an additional purchase?
+	•	How was the customer's achievement calculated?
+	•	What are the targets for future months?
+	•	Which customers consistently qualify?
+	•	Which customers are likely to miss their targets?
+	•	What is the potential and approved reward liability?
+	•	Are there any data or configuration exceptions?
+	•	Is the loyalty program delivering measurable business value?
+The fundamental design principle is:
+ONE CLICK TO CHANGE THE CUSTOMER.
+ONE CLICK TO CHANGE THE MONTH.
+ONE CLICK TO UNDERSTAND ACHIEVEMENT.
+ONE CLICK TO IDENTIFY THE NEXT ACTION.
+The final result must demonstrate that WINIT understands SADAFCO's FMCG loyalty business model and can deliver a sophisticated, intelligent, enterprise-grade Loyalty Management and Sales Acceleration Platform.
+Build the application now.
+Start with the core Customer Performance List and Customer Scorecard.
+Make them exceptionally good.
+Then progressively implement the intelligence, simulation, analytics, action management and governance capabilities.
+Perform the mandatory self-review, correct issues and present the final interactive prototype.
+
+My recommended final product structure
+This is how I would expect the application to evolve from the above prompt.
+SADAFCO Loyalty 2027
+Loyalty Management & Sales Acceleration
+Powered by WINIT
+Customer Performance List
+Primary landing screen · 1,000+ customers · 50–100 records per page
+Overview
+Qualification
+All SKU
+Focused SKU
+Opportunity
+Rewards
+Exceptions
+
+Customer Monthly Scorecard
+MARSAA CONTRACTING
+Platinum · Riyadh
+Jan
+Feb
+Mar
+Apr
+May
+Jun
+Jul
+Aug
+Sep
+Oct
+Nov
+Dec
+Qualification
+105.2%
+All SKU
+82.9%
+Focused SKUs
+2 / 5
+Illustrative achievement
+Achievement Traceability
+Invoices, SKUs and calculation rules
+Annual Performance
+12-month customer performance
+Smart Insights
+Identify actionable opportunities
+What-If Simulator
+Simulate additional purchases
+Action Center
+Salesman and supervisor follow-ups
+Rewards & Governance
+Reconciliation, approval and closure
+Final assessment
+I would now freeze the prototype requirements and proceed with development. The prompt covers the core business functionality, high-density operational screens, customer and month navigation, sales intelligence, simulation, reward management and enterprise governance.
+The only important outstanding dependency is confirmation of the precise loyalty calculation and reward allocation rules with SADAFCO. I have explicitly instructed Claude not to treat those assumptions as approved business logic.
+For the initial demonstration, I would place approximately 70% of the emphasis on the Customer Performance List and Customer Scorecard, 20% on Smart Insights and the What-If Simulator, and 10% on supporting management and governance capabilities.
+Those first two screens will determine whether the Loyalty Manager finds the application genuinely useful in their everyday work.
+
